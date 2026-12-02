@@ -1,0 +1,823 @@
+
+/* =====================================
+   1. BASIC SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFFFFF;
+    color: #333333;
+    line-height: 1.6;
+}
+
+:root {
+    --forest: #263A35;
+    --gold: #B58A50;
+    --light-gold: #D5B47A;
+    --cream: #F8F5EF;
+    --white: #FFFFFF;
+    --text: #333333;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+.navbar {
+    background-color: var(--forest);
+    color: white;
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.brand {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.brand span {
+    display: block;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--light-gold);
+}
+
+
+/* =====================================
+   3. BUTTONS
+===================================== */
+
+.btn {
+    display: inline-block;
+    background-color: var(--gold);
+    color: white;
+    padding: 13px 28px;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--forest);
+    border-color: var(--light-gold);
+    color: var(--light-gold);
+}
+
+.small-btn {
+    padding: 9px 18px;
+    font-size: 12px;
+}
+
+.center-btn {
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+/* =====================================
+   4. HOMEPAGE HERO
+===================================== */
+
+.hero {
+    min-height: 620px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 40, 32, 0.82),
+            rgba(20, 40, 32, 0.30)
+        ),
+        url("../images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    padding: 50px 30px;
+    color: white;
+}
+
+.subheading {
+    color: var(--light-gold);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero-content h1 {
+    font-family: Georgia, serif;
+    font-size: 60px;
+    line-height: 1.2;
+    margin: 18px 0;
+}
+
+.hero-content > p:not(.subheading) {
+    max-width: 550px;
+    margin-bottom: 28px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   5. COMMON PAGE BANNER
+===================================== */
+
+.page-banner {
+    min-height: 280px;
+
+    background:
+        linear-gradient(
+            rgba(20, 40, 32, 0.78),
+            rgba(20, 40, 32, 0.78)
+        ),
+        url("../images/hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px 20px;
+}
+
+.page-banner h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--light-gold);
+    margin: 10px 0;
+}
+
+.page-banner p:last-child {
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   6. COMMON SECTIONS
+===================================== */
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 30px;
+}
+
+.cream-bg {
+    max-width: none;
+    background-color: var(--cream);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    color: var(--forest);
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.section-heading p:last-child {
+    color: #777777;
+}
+
+.subheading.dark {
+    color: var(--gold);
+}
+
+
+/* =====================================
+   7. DESTINATION CARDS
+===================================== */
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.destination-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.card-content p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.text-link:hover {
+    color: var(--forest);
+}
+
+
+/* =====================================
+   8. PACKAGE CARDS
+===================================== */
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.package-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+}
+
+.package-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.package-tag {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.package-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.package-bottom strong {
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.demo-note {
+    color: #777777;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* =====================================
+   9. FEATURES SECTION
+===================================== */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: white;
+    border: 1px solid #E9E3D8;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.feature-symbol {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.feature-card h3 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #777777;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   10. TESTIMONIAL SECTION
+===================================== */
+
+.testimonial-section {
+    background-color: var(--forest);
+    padding: 75px 6%;
+    color: white;
+}
+
+.testimonial-section .section-heading h2 {
+    color: white;
+}
+
+.testimonial-grid {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.testimonial-card {
+    background-color: white;
+    color: #555555;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.testimonial-card p {
+    font-style: italic;
+}
+
+.testimonial-card h4 {
+    color: var(--gold);
+    margin-top: 18px;
+}
+
+.testimonial-section .demo-note {
+    color: #E9E3D8;
+}
+
+
+/* =====================================
+   11. CALL TO ACTION
+===================================== */
+
+.cta-section {
+    background-color: var(--cream);
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.cta-section h2 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.cta-section p {
+    color: #777777;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   12. ABOUT PAGE
+===================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.about-content h2 {
+    font-family: Georgia, serif;
+    color: var(--forest);
+    font-size: 36px;
+    margin: 12px 0 20px;
+}
+
+.about-content p:not(.subheading) {
+    color: #666666;
+    margin-bottom: 18px;
+}
+
+.about-content .btn {
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   13. CONTACT PAGE
+===================================== */
+
+.contact-background {
+    max-width: none;
+
+    background:
+        linear-gradient(
+            rgba(20, 40, 32, 0.82),
+            rgba(20, 40, 32, 0.82)
+        ),
+        url("../images/contact-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.contact-background .section-heading h2,
+.contact-background .section-heading p:last-child {
+    color: white;
+}
+
+.contact-grid {
+    max-width: 1100px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 30px;
+
+    align-items: start;
+}
+
+.contact-info,
+.contact-form {
+    background-color: rgba(255, 255, 255, 0.97);
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #777777;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 22px;
+}
+
+.contact-item h3 {
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.contact-item p {
+    color: #666666;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   14. CONTACT FORM
+===================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.form-group label {
+    color: var(--forest);
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDDDDD;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.contact-form button {
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   15. FOOTER
+===================================== */
+
+.footer {
+    background-color: var(--forest);
+    color: white;
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+.footer-brand {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.footer > div:first-child p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--light-gold);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 18px;
+    color: #D5D5D5;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   16. TABLET RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .destination-grid,
+    .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+}
+
+
+/* =====================================
+   17. MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 12px;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 12px 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 480px;
+        background-position: center;
+    }
+
+    .hero-content {
+        padding: 35px 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 37px;
+    }
+
+    .hero-content > p:not(.subheading) {
+        font-size: 14px;
+    }
+
+    .page-banner {
+        min-height: 230px;
+    }
+
+    .page-banner h1 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 55px 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .destination-grid,
+    .package-grid,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-card img {
+        height: 220px;
+    }
+
+    .package-card img {
+        height: 220px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image img {
+        height: 280px;
+    }
+
+    .about-content h2 {
+        font-size: 29px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-section h2 {
+        font-size: 27px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .contact-background {
+        background-attachment: scroll;
+    }
+
+    .footer-links {
+        gap: 15px;
+    }
+}
